@@ -15,7 +15,7 @@ export default function ProfileForm({ compact = false }) {
     event.preventDefault();
     setSaving(true);
     try {
-      const { data } = await api.patch('/auth/profile', { name });
+      const { data } = await api.patch('/api/auth/profile', { name });
       updateUser(data.user);
       setName(data.user.name);
       toast.success('Profile updated.');

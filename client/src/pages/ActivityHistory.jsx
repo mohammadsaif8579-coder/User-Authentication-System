@@ -25,7 +25,7 @@ export default function ActivityHistory() {
 
   useEffect(() => {
     let active = true;
-    const url = allActivity && user.role === 'admin' ? '/admin/activity' : '/auth/activity';
+    const url = allActivity && user.role === 'admin' ? '/api/admin/activity' : '/api/auth/activity';
     api.get(url)
       .then(({ data }) => {
         if (active) setActivity(data.activity);

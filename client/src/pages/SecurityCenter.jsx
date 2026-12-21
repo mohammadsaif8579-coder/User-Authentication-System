@@ -12,7 +12,7 @@ export default function SecurityCenter() {
 
   useEffect(() => {
     let active = true;
-    api.get('/auth/security')
+    api.get('/api/auth/security')
       .then(({ data }) => {
         if (active) setSecurity(data);
       })

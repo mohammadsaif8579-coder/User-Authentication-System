@@ -46,7 +46,7 @@ A full-stack authentication app built with React, Vite, Express, MongoDB, Mongoo
 
 4. Open the Vite URL printed in the client terminal (normally `http://127.0.0.1:5173`).
 
-The client uses `http://127.0.0.1:5000/api` by default to match the Vite development host. To change it, set `VITE_API_URL` in `client/.env` to the API base URL, including `/api`. Set `CLIENT_ORIGIN` in `server/.env` to the exact client origin.
+The client uses `https://user-authentication-system-vee3.onrender.com` by default. To change it, set `VITE_API_URL` in `client/.env` to the backend origin without an `/api` suffix. Set `CLIENT_ORIGIN` in `server/.env` to the exact client origin.
 
 ## Environment variables
 
@@ -57,7 +57,7 @@ The client uses `http://127.0.0.1:5000/api` by default to match the Vite develop
 | `JWT_SECRET` | Yes | Secret of at least 32 characters used to sign tokens |
 | `CLIENT_ORIGIN` | No | Allowed browser origin; defaults to `http://127.0.0.1:5173` |
 | `NODE_ENV` | No | Set to `production` to enable secure cookie flags |
-| `VITE_API_URL` | No | Client API base URL; defaults to `http://localhost:5000/api` |
+| `VITE_API_URL` | No | Backend origin used by the client; defaults to `https://user-authentication-system-vee3.onrender.com` |
 
 Never commit `.env` files or expose `JWT_SECRET` to the client.
 

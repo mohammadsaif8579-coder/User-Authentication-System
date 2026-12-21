@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    api.get('/auth/me')
+    api.get('/api/auth/me')
       .then(({ data }) => {
         if (active) {
           setUser(data.user);
@@ -37,25 +37,25 @@ export function AuthProvider({ children }) {
     tokenExpiresAt,
     loading,
     async login(credentials) {
-      const { data } = await api.post('/auth/login', credentials);
+      const { data } = await api.post('/api/auth/login', credentials);
       setUser(data.user);
       setTokenExpiresAt(data.tokenExpiresAt);
       return data.user;
     },
     async register(details) {
-      return api.post('/auth/register', details);
+      return api.post('/api/auth/register', details);
     },
     updateUser(updatedUser) {
       setUser(updatedUser);
     },
     async changePassword(passwords) {
-      const { data } = await api.put('/auth/password', passwords);
+      const { data } = await api.put('/api/auth/password', passwords);
       setTokenExpiresAt(data.tokenExpiresAt);
       return data;
     },
     async logout() {
       try {
-        await api.post('/auth/logout');
+        await api.post('/api/auth/logout');
       } finally {
         setUser(null);
         setTokenExpiresAt(null);

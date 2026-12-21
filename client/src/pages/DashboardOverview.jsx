@@ -13,7 +13,7 @@ export default function DashboardOverview() {
   useEffect(() => {
     if (user.role !== 'admin') return undefined;
     let active = true;
-    api.get('/admin/dashboard')
+    api.get('/api/admin/dashboard')
       .then(({ data }) => {
         if (active) setAdminStats(data.stats);
       })

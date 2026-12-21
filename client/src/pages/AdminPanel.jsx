@@ -24,8 +24,8 @@ export default function AdminPanel() {
       setLoading(true);
       try {
         const [listResponse, dashboardResponse] = await Promise.all([
-          api.get('/admin/users', { params: { search, page, limit: 50 } }),
-          api.get('/admin/dashboard'),
+          api.get('/api/admin/users', { params: { search, page, limit: 50 } }),
+          api.get('/api/admin/dashboard'),
         ]);
         if (active) {
           setUsers(listResponse.data.users);
@@ -49,7 +49,7 @@ export default function AdminPanel() {
   async function changeRole(target, role) {
     setBusyUser(target.id);
     try {
-      await api.patch(`/admin/users/${target.id}/role`, { role });
+      await api.patch(`/api/admin/users/${target.id}/role`, { role });
       toast.success(`${target.email} is now ${role}.`);
       setRefresh((value) => value + 1);
     } catch (error) {
@@ -63,7 +63,7 @@ export default function AdminPanel() {
     if (!window.confirm(`Permanently delete ${target.email}? This cannot be undone.`)) return;
     setBusyUser(target.id);
     try {
-      const { data } = await api.delete(`/admin/users/${target.id}`);
+      const { data } = await api.delete(`/api/admin/users/${target.id}`);
       toast.success(data.message);
       setRefresh((value) => value + 1);
     } catch (error) {
