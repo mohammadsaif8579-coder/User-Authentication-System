@@ -56,7 +56,7 @@ The client uses `https://user-authentication-system-vee3.onrender.com` by defaul
 | `MONGODB_URI` | Yes | MongoDB connection string |
 | `JWT_SECRET` | Yes | Secret of at least 32 characters used to sign tokens |
 | `CLIENT_ORIGIN` | No | Allowed browser origin; defaults to `http://127.0.0.1:5173` |
-| `NODE_ENV` | No | Set to `production` to enable secure cookie flags |
+| `NODE_ENV` | No | Node.js runtime mode |
 | `VITE_API_URL` | No | Backend origin used by the client; defaults to `https://user-authentication-system-vee3.onrender.com` |
 
 Never commit `.env` files or expose `JWT_SECRET` to the client.
@@ -158,8 +158,8 @@ npm run make-admin -- ada@example.com
 ## Security notes
 
 - Passwords are hashed with bcryptjs (12 rounds); password hashes are never returned.
-- JWTs expire after one hour and are sent in an HttpOnly, SameSite=Lax cookie. In production the cookie is Secure.
-- HttpOnly cookies prevent JavaScript from reading the token, which reduces token theft via XSS compared with local storage. Cookies are sent automatically, so cookie-based authentication still requires careful CSRF controls. SameSite=Lax, JSON-only state-changing routes, and strict credentialed CORS reduce cross-site request risk. Serve the app over HTTPS in production.
+- JWTs expire after one hour and are sent in an HttpOnly, Secure, SameSite=None cookie so the Vercel frontend can authenticate to the Render API. HTTPS is required.
+- HttpOnly cookies prevent JavaScript from reading the token, which reduces token theft via XSS compared with local storage. Cookies are sent automatically, so cookie-based authentication still requires careful CSRF controls. Keep credentialed CORS restricted to trusted origins, retain JSON-only state-changing routes, and consider CSRF tokens for additional protection. Serve the app over HTTPS.
 - CORS allows only the configured client origin; secrets are read from server environment variables.
 - Authentication endpoints have a rate limit; requests have a small JSON body limit.
 
